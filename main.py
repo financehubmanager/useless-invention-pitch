@@ -1,4 +1,4 @@
-"""The Useless Invention Pitch Tank — make.fun entry.
+"""The Useless Invention Pitch Tank — make.fun entry (v3 revision).
 
 Writes one pitch line (a string literal) to the entry file.
 Default output path is /output/entry.txt (the grader provides it);
@@ -8,9 +8,9 @@ Deterministic: every run writes the exact same bytes.
 import os
 
 ENTRY = (
-    "At 8:15 my wife said 'the DishWasher 3000 washed one plate in 6 hours' "
-    "\u2014 I said 'yes, but it washed it thoroughly,' and she left with "
-    "the plate."
+    "The IronFree steamer removes wrinkles in 9 seconds flat, Sharks "
+    "\u2014 by removing the shirt. 400 shirts steamed, 0 wrinkles, "
+    "0 shirts left."
 )
 
 
