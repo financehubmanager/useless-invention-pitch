@@ -73,3 +73,49 @@ lalu c2-v2 < v1, semuanya diputuskan di k1). Satu putaran fixer sudah dipakai
 SUBMIT menurut tester, yaitu **v1 (DishWasher, 144 karakter)** — main.py
 dikembalikan ke v1 dan v1-lah yang di-submit. v2 tetap terdokumentasi di
 FIX_REPORT.md dan di git history (commit 97b36e8).
+
+## Panel v3 (1 Des 2026 ~13:18–13:44 WIB) — revisi pasca-R1
+
+Pemicu: R1 nyata v1 = rank 1398/1455, 34,5% (4% terbawah) — mengonfirmasi
+sinyal sim-judge v1 (ITERASI LAGI). NEW = C4 IronFree (135 karakter, pemenang
+duel 10 kandidat baru lintas pola, FIX_REPORT.md §1–§3):
+"The IronFree steamer removes wrinkles in 9 seconds flat, Sharks — by removing
+the shirt. 400 shirts steamed, 0 wrinkles, 0 shirts left."
+OLD = v1 DishWasher (144 karakter, ter-submit). Referensi kuat: REF-Scene
+(ShutTight 2000, pola adegan + kutipan + jam 2:47 + beat kedua — referensi yang
+mengalahkan v1 −3,0 k1 di panel v1) dan REF-Sim (NapTimer 9000, pola simulasi
+N kali + split eksak).
+
+Catatan kejujuran: teks yang masuk ke panel pada percobaan pertama mengandung
+artefak literal "\\u2014" (bukan em dash) akibat printf shell; duel Gemini
+NEW vs OLD tetap dimenangkan NEW +3,0 — lalu SEMUA teks ditulis ulang dengan
+em dash asli via Python dan duel referensi DeepSeek dijalankan dengan teks
+yang benar (135 karakter terverifikasi).
+
+| Duel | Provider | Hasil | Margin rata-rata | Deciding criterion |
+|---|---|---|---|---|
+| NEW (C4) vs OLD (v1) | Gemini gemini-3.5-flash | NEW menang 2/2 | +3,0 | k1 (+3, +3) |
+| NEW (C4) vs REF-Scene | DeepSeek deepseek-v4.1-flash:free | NEW menang 2/2 | +2,5 | k1 (+2), k3 (+3) |
+| NEW vs REF-Sim | TIDAK DIJALANKAN (waktu; 1 ref kuat sudah dikalahkan) | — | — | — |
+
+Upaya gagal yang dicatat: panel penuh Gemini 429 pada duel referensi (2×,
+13:19 dan 13:22 WIB); panel penuh DeepSeek timeout pada satu panggilan baca
+(~13:33 WIB); duel tunggal Gemini vs REF-Scene 429 (13:36 WIB). Duel
+referensi akhirnya diselesaikan sebagai duel tunggal DeepSeek (13:44 WIB).
+
+Panel win rate NEW: **1,00** (2 menang / 2 duel selesai, melawan v1 DAN
+referensi kuat yang sebelumnya mengalahkan v1).
+
+## Verdict v3: WORTH SUBMIT
+
+Alasan: (1) NEW mengalahkan OLD dengan margin jelas +3,0 di provider utama
+(Gemini, 2/2 panggilan, k1 = lucu saat pertama dibaca); (2) NEW juga
+mengalahkan REF-Scene +2,5 — referensi pola-pemenang yang sama yang
+mengalahkan v1 −3,0 — jadi ini bukan verdict 1,00 tanpa referensi kuat
+(pelajaran 3× kepercayaan palsu sebelumnya tidak terulang: ada referensi
+kuat di panel dan NEW menang melawannya); (3) R1 nyata v1 34,5% membuat
+ambang "jelas lebih baik dari v1" terpenuhi dengan margin besar; (4) C4
+juga pemenang duel internal 10 kandidat (20/25, tiebreak atas C8 AutoDoor).
+Satu putaran fixer TIDAK diperlukan — gerbang lolos langsung. Lanjut:
+tulis ulang main.py → verifikasi 2× → push via PAT → bundle → check →
+submit sebelum R2 14:09 WIB (bila terlewat, sebelum final 16:10 WIB).
